@@ -1,3 +1,5 @@
+[![Lint and Test](https://github.com/jkershawrh/hybrid-fraud-detection/actions/workflows/ci.yaml/badge.svg)](https://github.com/jkershawrh/hybrid-fraud-detection/actions/workflows/ci.yaml)
+
 # Build a hybrid fraud-scoring demo with explainable AI
 
 Learn a rule-first, AI-second scoring pattern that combines transparent example signals with conditional LLM assessment.
@@ -49,7 +51,7 @@ Many scoring applications balance two useful techniques: deterministic rules are
 
 The scorer runs every transaction through an example rule engine first. Its high-amount, country, category, crypto, and round-amount checks are deliberately simple teaching heuristics -- they are not regulatory rules, FATF classifications, or a trained fraud model. Each match produces a visible signal that shows how deterministic evidence can be carried into a combined response.
 
-A conditional pipeline then decides whether model review is needed. When the example rule score is at a configured extreme, the model call is skipped. Ambiguous transactions receive a structured model score, and the final result combines both sources using configurable weights. Actual skip rate, quality, cost, and latency depend on the rules, model, and data you substitute.
+A conditional pipeline then decides whether model review is needed. When the example rule score is at a configured extreme, the model call is skipped. Ambiguous transactions receive a structured model score, and the final result combines both sources using configurable weights. The model prompt is calibrated with example transactions so small CPU-friendly models can discriminate routine payments from fraud patterns, and the rule engine's signals are deliberately not shown to the model -- the LLM path is an independent second opinion. Actual skip rate, quality, cost, and latency depend on the rules, model, and data you substitute.
 
 The included model path runs on standard CPU hardware without a GPU. The actual share of requests that skip the model, and any resulting resource savings, depend on the rules and data used in an adaptation.
 
@@ -68,7 +70,7 @@ flowchart LR
         R5["Round Amount"]
     end
 
-    subgraph LLMPath["Ollama LLM (qwen2.5:0.5b)"]
+    subgraph LLMPath["Ollama LLM (qwen2.5:1.5b)"]
         direction TB
         LLM["Risk Assessment\n0-100 Score"]
     end
@@ -136,7 +138,7 @@ This quickstart runs on **Intel Xeon** processors. All inference is CPU-based wi
 | Component | Intel Hardware |
 |-----------|---------------|
 | **Rule Engine** | Deterministic scoring on Intel Xeon CPU |
-| **LLM Inference** | qwen2.5:0.5b on Intel Xeon with Ollama |
+| **LLM Inference** | qwen2.5:1.5b on Intel Xeon with Ollama |
 | **Infrastructure** | Red Hat OpenShift on Intel Xeon worker nodes |
 
 > **Powered by Intel** -- This quickstart is part of the Red Hat + Intel AI Inference Partnership.
@@ -233,7 +235,7 @@ docker compose up -d
 # Include the Gradio UI at http://localhost:7860
 docker compose --profile ui up -d
 
-# The ollama-pull service downloads qwen2.5:0.5b automatically.
+# The ollama-pull service downloads qwen2.5:1.5b automatically.
 # Wait for the model pull to complete, then score a transaction:
 curl -s http://localhost:8000/api/v1/score \
   -H "Content-Type: application/json" \

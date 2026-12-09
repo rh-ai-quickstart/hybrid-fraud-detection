@@ -27,7 +27,7 @@ source "$VENV_DIR/bin/activate"
 pip install -q -r "$SRC_DIR/requirements.txt"
 
 # ── Ollama (optional) ───────────────────────────────────────────────
-MODEL_NAME="${MODEL_NAME:-qwen2.5:0.5b}"
+MODEL_NAME="${MODEL_NAME:-qwen2.5:1.5b}"
 USE_OLLAMA=false
 
 if command -v ollama &>/dev/null; then

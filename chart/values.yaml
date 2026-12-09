@@ -10,7 +10,7 @@
 #
 # Option B: Deploy with no model (demo mode -- scorer runs with simulated LLM)
 model:
-  name: qwen2.5:0.5b
+  name: qwen2.5:1.5b
   # endpoint: ""
   # existingSecret: ""
   apiKeySecretKey: api-key

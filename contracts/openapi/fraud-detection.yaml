@@ -221,7 +221,7 @@ components:
           example: 142.5
         model:
           type: string
-          example: "qwen2.5:0.5b"
+          example: "qwen2.5:1.5b"
         ai_disclaimer:
           type: string
           example: "Rule-based signals are deterministic. LLM risk assessment is AI-generated; this educational demo is not for real decisions."

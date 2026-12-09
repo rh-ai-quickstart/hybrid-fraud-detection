@@ -16,7 +16,7 @@ services:
     depends_on:
       ollama:
         condition: service_healthy
-    entrypoint: ["ollama", "pull", "qwen2.5:0.5b"]
+    entrypoint: ["ollama", "pull", "qwen2.5:1.5b"]
     environment:
       - OLLAMA_HOST=http://ollama:11434
     restart: "no"
@@ -29,7 +29,7 @@ services:
       - "8000:8000"
     environment:
       - MODEL_ENDPOINT=${MODEL_ENDPOINT:-http://ollama:11434/v1}
-      - MODEL_NAME=${MODEL_NAME:-qwen2.5:0.5b}
+      - MODEL_NAME=${MODEL_NAME:-qwen2.5:1.5b}
       - MODEL_API_KEY=${MODEL_API_KEY:-}
       - DEMO_MODE=${DEMO_MODE:-false}
       - RULE_WEIGHT=${RULE_WEIGHT:-0.6}

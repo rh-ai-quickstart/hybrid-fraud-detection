@@ -20,7 +20,7 @@ import pytest
 SRC_DIR = pathlib.Path(__file__).resolve().parents[2] / "src"
 sys.path.insert(0, str(SRC_DIR))
 
-from scorer import (  # noqa: E402
+from scorer import (
     LLM_WEIGHT,
     RULE_WEIGHT,
     SKIP_HIGH_THRESHOLD,
