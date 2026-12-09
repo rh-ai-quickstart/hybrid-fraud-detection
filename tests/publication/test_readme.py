@@ -123,6 +123,29 @@ class TestRequiredSections:
         images = list(DOCS_IMAGES.glob("*"))
         assert images, "No architecture diagram found in docs/images/"
 
+    def test_referenced_images_are_real_files(self, readme_text):
+        """A 1x1 pixel placeholder passes existence checks vacuously."""
+        import struct
+
+        refs = re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", readme_text)
+        assert refs, "README references no images"
+        for ref in refs:
+            if ref.startswith("http"):
+                continue
+            path = ROOT / ref
+            assert path.exists(), f"Broken image reference: {ref}"
+            assert path.stat().st_size > 1024, (
+                f"Image {ref} is {path.stat().st_size} bytes -- likely a placeholder"
+            )
+            if path.suffix.lower() == ".png":
+                with path.open("rb") as fh:
+                    header = fh.read(24)
+                assert header[:8] == b"\x89PNG\r\n\x1a\n", f"{ref} is not a valid PNG"
+                width, height = struct.unpack(">II", header[16:24])
+                assert width >= 200 and height >= 150, (
+                    f"{ref} is {width}x{height} -- likely a placeholder"
+                )
+
     def test_architecture_diagram_has_alt_text(self, readme_text):
         img_refs = re.findall(r"!\[([^\]]*)\]", readme_text)
         for alt in img_refs:
