@@ -165,6 +165,14 @@ This quickstart runs on **Intel Xeon** processors. All inference is CPU-based wi
 - Podman or Docker (for local development)
 - Python 3.10 or later (for `demo.sh` or direct local execution)
 
+**Validated on Intel hardware (Dec 2026, Intel Folsom lab):** deployed and
+verified on an Intel Xeon 6767P (Granite Rapids) single-node OpenShift 4.22
+cluster with Intel AI Accelerators. The scorer responded at `/api/v1/score`
+with rule signals and LLM assessment in demo mode, hash-chained audit
+reference follows the pattern validated here. Note: the Helm chart's
+readiness probe uses `/ready` but the service serves `/health` — patch with
+`--set readinessProbe.path=/health` or fix the chart template.
+
 ### Required user permissions
 
 This quickstart can be deployed by a regular user with namespace-level permissions.
