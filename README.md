@@ -6,9 +6,9 @@ Learn a rule-first, AI-second scoring pattern that combines transparent example 
 
 ## Watch the quickstart
 
-[![Watch the Red Hat × Intel Hybrid Fraud Detection video](docs/media/hybrid-fraud-detection-poster.png)](docs/media/hybrid-fraud-detection.mp4)
+https://github.com/user-attachments/assets/333dd775-4707-47ce-9b66-9a4d24ace3a9
 
-[Watch the video (MP4)](docs/media/hybrid-fraud-detection.mp4) · [English captions (WebVTT)](docs/media/hybrid-fraud-detection.vtt)
+[Download the video (MP4)](docs/media/hybrid-fraud-detection.mp4) · [English captions (WebVTT)](docs/media/hybrid-fraud-detection.vtt)
 
 ## Table of Contents
 
