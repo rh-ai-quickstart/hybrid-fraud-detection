@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.750
+[Music builds]
+
+00:00:10.424 --> 00:00:11.950
+A risk team gets a queue of payments
+
+00:00:11.977 --> 00:00:14.510
+to review. Some are straightforward. Others need more
+
+00:00:14.610 --> 00:00:17.630
+context. I'm Kersh, and this quickstart shows how
+
+00:00:17.683 --> 00:00:20.110
+to triage them with visible rules and a
+
+00:00:20.167 --> 00:00:22.110
+second opinion where it helps.
+
+00:00:27.706 --> 00:00:31.270
+Every transaction starts with example rules. Each match
+
+00:00:31.310 --> 00:00:34.150
+contributes a signal and a score. The decision
+
+00:00:34.198 --> 00:00:36.950
+gate skips the model at the configured extremes.
+
+00:00:37.110 --> 00:00:39.190
+In the middle, it asks a language model
+
+00:00:39.230 --> 00:00:42.630
+for an independent assessment, then combines the scores
+
+00:00:42.683 --> 00:00:46.390
+using configurable weights. The response shows the signals
+
+00:00:46.410 --> 00:00:47.990
+and which path ran.
+
+00:00:51.331 --> 00:00:53.520
+Clone the repo and run demo dot sh
+
+00:00:53.600 --> 00:00:56.000
+to start the scorer and the Gradio dashboard.
+
+00:00:56.180 --> 00:00:59.600
+The repo supports a compatible model endpoint and
+
+00:00:59.644 --> 00:01:02.480
+includes a Helm chart for OpenShift. Here I'm
+
+00:01:02.520 --> 00:01:05.840
+using the built-in simulator and fictional transactions to
+
+00:01:05.888 --> 00:01:07.680
+show the routing and output.
+
+00:01:09.510 --> 00:01:12.150
+I'll score the sample wire transfer and inspect
+
+00:01:12.170 --> 00:01:15.030
+the rule contribution, the model result, and the
+
+00:01:15.097 --> 00:01:18.070
+final risk score. Then I'll run a batch
+
+00:01:18.102 --> 00:01:21.190
+that includes a routine purchase and more ambiguous
+
+00:01:21.261 --> 00:01:24.550
+examples. Watch for the skipped score on the
+
+00:01:24.610 --> 00:01:28.630
+routine case. The statistics tab shows how many
+
+00:01:28.692 --> 00:01:33.430
+transactions were scored and how often model assessment was skipped.
+
+00:01:39.706 --> 00:01:41.830
+Adapt the pattern to claims or account risk
+
+00:01:41.883 --> 00:01:45.190
+by replacing the example signals and choosing thresholds
+
+00:01:45.222 --> 00:01:48.470
+with your own labeled cases. Keep the evidence
+
+00:01:48.550 --> 00:01:51.830
+visible so a reviewer can understand each result.
+
+00:01:55.901 --> 00:01:56.610
+Thanks, I’m Kersh.
+
+00:01:56.710 --> 00:02:03.900
+[Closing music]
