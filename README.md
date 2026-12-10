@@ -4,6 +4,12 @@
 
 Learn a rule-first, AI-second scoring pattern that combines transparent example signals with conditional LLM assessment.
 
+## Watch the quickstart
+
+[![Watch the Red Hat × Intel Hybrid Fraud Detection video](docs/media/hybrid-fraud-detection-poster.png)](docs/media/hybrid-fraud-detection.mp4)
+
+[Watch the video (MP4)](docs/media/hybrid-fraud-detection.mp4) · [English captions (WebVTT)](docs/media/hybrid-fraud-detection.vtt)
+
 ## Table of Contents
 
 - [Overview](#overview)
