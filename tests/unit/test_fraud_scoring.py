@@ -219,6 +219,24 @@ class TestLLMScoring:
         finally:
             scorer.client.close()
 
+    @pytest.mark.parametrize(
+        "content",
+        ['{"score": true}', '{"score": false}', '{"score": "72"}',
+         '{"score": null}', '{"score": []}'],
+    )
+    def test_non_numeric_llm_score_is_rejected(self, content):
+        def handler(_request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+        scorer = LLMScorer(endpoint="https://models.example.test", model="example-model")
+        scorer.client.close()
+        scorer.client = httpx.Client(transport=httpx.MockTransport(handler))
+        try:
+            with pytest.raises(ValueError, match="invalid score payload"):
+                scorer.score(_make_tx(amount=5000), [])
+        finally:
+            scorer.client.close()
+
     def test_demo_scorer_is_labeled_as_simulated(self):
         scorer = HybridScorer(
             rule_engine=RuleEngine(),
